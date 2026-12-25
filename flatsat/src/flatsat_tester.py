@@ -17,7 +17,7 @@ FOLDER_PATH = "/flatsat/images"
 #imu and camera initialization
 i2c = board.I2C()
 accel_gyro = LSM6DS(i2c)
-mag = LIS3MDL(i2c, address=0x1C)
+mag = LIS3MDL(i2c, address=0x1E)
 picam2 = Picamera2()
 
 
