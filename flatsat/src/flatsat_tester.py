@@ -60,7 +60,7 @@ def take_photo():
         if(abs(accelx) > THRESHOLD or abs(accely) > THRESHOLD or (abs(accelz)) - 9.81 > THRESHOLD):
             time.sleep(5)
             name = "TomokiT"
-            picam2.start_and_capture_file(img_gen(name))
+            picam2.start_and_capture_file(img_gen(name), 5)
             git_push()
 
         time.sleep(0.1)
