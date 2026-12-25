@@ -1,5 +1,17 @@
-#AUTHOR: Whoever wrote the template, Tomoki
-#DATE: 12/24/2026
+"""
+The Python code you will write for this module should read
+acceleration data from the IMU. When a reading comes in that surpasses
+an acceleration threshold (indicating a shake), your Pi should pause,
+trigger the camera to take a picture, then save the image with a
+descriptive filename. You may use GitHub to upload your images automatically,
+but for this activity it is not required.
+
+The provided functions are only for reference, you do not need to use them. 
+You will need to complete the take_photo() function and configure the VARIABLES section
+"""
+
+#AUTHOR: 
+#DATE:
 
 #import libraries
 import time
@@ -10,9 +22,9 @@ from git import Repo
 from picamera2 import Picamera2
 
 #VARIABLES
-THRESHOLD = 3     #m/s^2
-REPO_PATH = "/Users/tomoki/Documents/Git/team-tino-bwsi-cubesat-2627"
-FOLDER_PATH = "/flatsat/images"
+THRESHOLD = 0      #Any desired value from the accelerometer
+REPO_PATH = ""     #Your github repo path: ex. /home/pi/FlatSatChallenge
+FOLDER_PATH = ""   #Your image folder path in your GitHub repo: ex. /Images
 
 #imu and camera initialization
 i2c = board.I2C()
@@ -53,17 +65,21 @@ def img_gen(name):
 
 
 def take_photo():
+    """
+    This function is NOT complete. Takes a photo when the FlatSat is shaken.
+    Replace psuedocode with your own code.
+    """
     while True:
         accelx, accely, accelz = accel_gyro.acceleration
 
-        #when at rest, the acceleration in the x/y direction is 0, and the acceleration in the z direction is the acceleration due to gravity, g (= 9.81m/s^2)
-        if(abs(accelx) > THRESHOLD or abs(accely) > THRESHOLD or (abs(accelz)) - 9.81 > THRESHOLD):
-            time.sleep(5)
-            name = "TomokiT"
-            picam2.start_and_capture_file(img_gen(name))
-            git_push()
+        #CHECKS IF READINGS ARE ABOVE THRESHOLD
+            #PAUSE
+            #name = ""     #First Name, Last Initial  ex. MasonM
+            #TAKE PHOTO
+            #PUSH PHOTO TO GITHUB
+        
+        #PAUSE
 
-        time.sleep(0.1)
 
 def main():
     take_photo()
