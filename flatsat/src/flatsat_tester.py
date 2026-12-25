@@ -11,13 +11,13 @@ from picamera2 import Picamera2
 
 #VARIABLES
 THRESHOLD = 3     #m/s^2
-REPO_PATH = "/Users/tomoki/Documents/Git/team-tino-bwsi-cubesat-2627"
+REPO_PATH = "/home/tino/team-tino-bwsi-cubesat-2627"
 FOLDER_PATH = "/flatsat/images"
 
 #imu and camera initialization
 i2c = board.I2C()
 accel_gyro = LSM6DS(i2c)
-mag = LIS3MDL(i2c, address=0x1E)
+mag = LIS3MDL(i2c, address=0x1C)
 picam2 = Picamera2()
 
 
@@ -48,7 +48,7 @@ def img_gen(name):
         name (str): your name ex. MasonM
     """
     t = time.strftime("_%H%M%S")
-    imgname = (f'{REPO_PATH}/{FOLDER_PATH}/{name}{t}.jpg')
+    imgname = (f'{REPO_PATH}{FOLDER_PATH}/{name}{t}.jpg')
     return imgname
 
 
